@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Claude Duet</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111316;color:#F4F4F1;font:17px system-ui}a{padding:16px 24px;border-radius:14px;background:#7ED9AE;color:#111316;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+<a id="go" hidden>Open in Claude Duet</a>
+<p id="no" hidden>This link has no task.</p>
+<script>
+const id = location.hash.slice(1);
+if (/^u[0-9a-f]{32}$/.test(id)) {
+  const app = "aibo://task/" + id, go = document.getElementById("go");
+  go.href = app; go.hidden = false;
+  location.replace(app);
+} else document.getElementById("no").hidden = false;
+</script>
+</body>
+</html>
